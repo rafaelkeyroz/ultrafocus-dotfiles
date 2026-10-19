@@ -1,0 +1,83 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "modules-left": [
+    "hyprland/workspaces"
+  ],
+  "modules-center": [
+    "custom/data"
+  ],
+  "modules-right": [
+    "pulseaudio",
+    "memory",
+    "cpu",
+    "bluetooth",
+    "network",
+    "battery",
+    "clock#time"
+  ],
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "on-click": "activate",
+    "sort-by-number": true
+  },
+  "clock#date": {
+    "format": "{:%A, %d de %B}",
+    "locale": "pt_BR.UTF-8"
+  },
+  "clock#time": {
+    "format": "{:%I:%M %p}"
+  },
+  "memory": {
+    "format": "󰍛 {percentage}%"
+  },
+  "cpu": {
+    "format": "󰻠 {usage}%"
+  },
+  "bluetooth": {
+    "format": "󰂯",
+    "format-connected": "󰂱",
+    "format-disabled": "󰂲",
+    "format-off": "󰂲",
+    "format-no-controller": "󰂲",
+    "on-click": "blueman-manager"
+  },
+  "network": {
+    "format-wifi": "󰤨 {signalStrength}%",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰤭",
+    "on-click": "kitty -e nmtui"
+  },
+  "battery": {
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-icons": [
+      "󰁺",
+      "󰁼",
+      "󰁾",
+      "󰂀",
+      "󰁹"
+    ]
+  },
+  "custom/data": {
+    "exec": "python3 ${HOME}/.config/waybar/data-pt.py",
+    "interval": 60,
+    "format": "{}"
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟 Mudo",
+    "format-icons": {
+      "default": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "scroll-step": 2,
+    "on-click": "${HOME}/.local/bin/ultrafocus-volume",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "max-volume": 100
+  }
+}

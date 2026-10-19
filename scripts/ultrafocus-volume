@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+volume=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ |
+    awk '{printf "%.0f", $2 * 100}')
+
+stdbuf -oL yad --scale     --title="Volume"     --width=280     --height=90     --mouse     --on-top     --close-on-unfocus     --no-buttons     --min-value=0     --max-value=100     --value="$volume"     --print-partial |
+while read -r valor; do
+    [[ "$valor" =~ ^[0-9]+$ ]] || continue
+    wpctl set-volume @DEFAULT_AUDIO_SINK@ "$valor%"
+done

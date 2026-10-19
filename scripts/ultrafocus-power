@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+opcao=$(printf '%s\n' "Desligar" "Reiniciar" "Encerrar sessão" |
+    wofi --dmenu --prompt "Energia" --width 350 --height 250) || exit 0
+
+case "$opcao" in
+    "Desligar") systemctl poweroff ;;
+    "Reiniciar") systemctl reboot ;;
+    "Encerrar sessão") hyprctl dispatch 'hl.dsp.exit()' ;;
+esac

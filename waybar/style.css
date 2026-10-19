@@ -1,0 +1,64 @@
+
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 12px;
+    font-weight: 500;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: #000000;
+    color: #eeeeee;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    background: transparent;
+    color: #888888;
+}
+
+#workspaces button.active {
+    background: #eeeeee;
+    color: #000000;
+}
+
+#workspaces button:hover {
+    background: #333333;
+    color: #ffffff;
+}
+
+#clock,
+#memory,
+#cpu,
+#bluetooth,
+#network,
+#battery {
+    padding: 0 9px;
+}
+
+#clock.date {
+    font-weight: bold;
+}
+
+#clock.time {
+    padding-right: 15px;
+}
+
+tooltip {
+    background: #000000;
+    color: #eeeeee;
+    border: 1px solid #444444;
+}
+
+
+/* Ultrafocus - Workspaces arredondados */
+#workspaces button {
+    border-radius: 8px;
+    margin: 3px 2px;
+}
+
+#workspaces button.active {
+    border-radius: 8px;
+}

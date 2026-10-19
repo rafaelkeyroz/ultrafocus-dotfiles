@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+ARQUIVO="$HOME/.config/hypr/ultrafocus-wallpaper"
+
+if [ -f "$ARQUIVO" ]; then
+    IFS= read -r IMAGEM < "$ARQUIVO"
+    if [ -f "$IMAGEM" ]; then
+        exec swaybg -i "$IMAGEM" -m fill
+    fi
+fi

@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DIR="$HOME/Imagens/Wallpapers"
+mkdir -p "$DIR"
+
+mapfile -d '' arquivos < <(
+    find "$DIR" -maxdepth 1 -type f \( \
+        -iname '*.png' -o \
+        -iname '*.jpg' -o \
+        -iname '*.jpeg' -o \
+        -iname '*.webp' \
+    \) -print0 | sort -z
+)
+
+if ((${#arquivos[@]} == 0)); then
+    echo "Nenhum wallpaper em $DIR"
+    exit 0
+fi
+
+escolha=$(
+    printf '%s\n' "${arquivos[@]##*/}" |
+    wofi --dmenu --prompt "Wallpapers" --width 460 --height 360
+) || exit 0
+
+[[ -n "$escolha" && -f "$DIR/$escolha" ]] || exit 0
+
+pkill -x swaybg 2>/dev/null || true
+
+nohup swaybg -i "$DIR/$escolha" -m fill \
+    >/tmp/ultrafocus-swaybg.log 2>&1 </dev/null &
+
+echo "$DIR/$escolha" > "$HOME/.config/hypr/ultrafocus-wallpaper"

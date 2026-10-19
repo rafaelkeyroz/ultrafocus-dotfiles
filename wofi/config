@@ -1,0 +1,9 @@
+show=drun
+width=460
+height=360
+prompt=Pesquisar
+allow_images=true
+image_size=22
+term=kitty
+insensitive=true
+normal_window=false
